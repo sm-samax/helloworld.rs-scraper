@@ -12,7 +12,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
     TypeOrmModule.forRoot({
       type: 'sqlite',
       database: 'jobs.sqlite',
-      entities: [],
+      entities: [__dirname + '/db/entities/*{.ts,.js}'],
       synchronize: false,
       migrations: [__dirname + '/db/migrations/*{.ts,.js}'],
       migrationsRun: true,
