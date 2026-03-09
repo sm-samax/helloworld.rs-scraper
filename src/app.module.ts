@@ -3,6 +3,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { ScraperModule } from './modules/scraper/scraper.module';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
       migrations: [__dirname + '/db/migrations/*{.ts,.js}'],
       migrationsRun: true,
     }),
+    ScraperModule,
   ],
   controllers: [AppController],
   providers: [AppService],
