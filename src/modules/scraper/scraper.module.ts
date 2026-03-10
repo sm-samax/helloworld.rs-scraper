@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
 import { ScraperService } from './scraper.service';
-import { BrowserModule } from '../browser/browser.module';
+import { AutomatedActionModule } from '../automated-action/automated-action.module';
 
 @Module({
   providers: [ScraperService],
-  imports: [BrowserModule],
+  imports: [AutomatedActionModule],
 })
 export class ScraperModule {}

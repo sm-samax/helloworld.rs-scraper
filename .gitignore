@@ -17,6 +17,9 @@ lerna-debug.log*
 
 jobs.sqlite
 
+# my browser dir
+browser-dir
+
 # Tests
 /coverage
 /.nyc_output

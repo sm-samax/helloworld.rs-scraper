@@ -4,6 +4,7 @@ import { AppService } from './app.service';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ScraperModule } from './modules/scraper/scraper.module';
+import { AutomatedActionModule } from './modules/automated-action/automated-action.module';
 
 @Module({
   imports: [
@@ -19,6 +20,7 @@ import { ScraperModule } from './modules/scraper/scraper.module';
       migrationsRun: true,
     }),
     ScraperModule,
+    AutomatedActionModule,
   ],
   controllers: [AppController],
   providers: [AppService],
