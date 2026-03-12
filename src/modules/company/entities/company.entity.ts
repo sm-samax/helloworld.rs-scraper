@@ -1,5 +1,5 @@
+import { Job } from 'src/modules/job/entities/job.entity';
 import { Column, Entity, OneToMany, PrimaryColumn } from 'typeorm';
-import { Job } from './Job';
 
 @Entity('Company')
 export class Company {

@@ -5,6 +5,8 @@ import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ScraperModule } from './modules/scraper/scraper.module';
 import { AutomatedActionModule } from './modules/automated-action/automated-action.module';
+import { JobModule } from './modules/job/job.module';
+import { CompanyModule } from './modules/company/company.module';
 
 @Module({
   imports: [
@@ -14,13 +16,15 @@ import { AutomatedActionModule } from './modules/automated-action/automated-acti
     TypeOrmModule.forRoot({
       type: 'sqlite',
       database: 'jobs.sqlite',
-      entities: [__dirname + '/db/entities/*{.ts,.js}'],
+      entities: [__dirname + '/modules/*/*entity{.ts,.js}'],
       synchronize: false,
       migrations: [__dirname + '/db/migrations/*{.ts,.js}'],
       migrationsRun: true,
     }),
     ScraperModule,
     AutomatedActionModule,
+    JobModule,
+    CompanyModule,
   ],
   controllers: [AppController],
   providers: [AppService],
