@@ -5,6 +5,7 @@ import { QuitBrowserAction } from './quit-browser-action/quit-browser-action';
 import { SetSearchFiltersAction } from './set-search-filters-action/set-search-filters-action';
 import { ScrapeJobListingPageAction } from './scrape-job-listing-page-action/scrape-job-listing-page-action';
 import { JobModule } from '../job/job.module';
+import { NavigateToNextJobListingPageAction } from './navigate-to-next-job-listing-page-action/navigate-to-next-job-listing-page-action';
 
 @Module({
   imports: [BrowserModule, JobModule],
@@ -13,12 +14,14 @@ import { JobModule } from '../job/job.module';
     QuitBrowserAction,
     SetSearchFiltersAction,
     ScrapeJobListingPageAction,
+    NavigateToNextJobListingPageAction,
   ],
   exports: [
     OpenHelloWorldRsAction,
     QuitBrowserAction,
     SetSearchFiltersAction,
     ScrapeJobListingPageAction,
+    NavigateToNextJobListingPageAction,
   ],
 })
 export class AutomatedActionModule {}
