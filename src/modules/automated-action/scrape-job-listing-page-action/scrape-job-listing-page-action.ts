@@ -3,10 +3,13 @@ import { AutomatedAction } from '../automated-action';
 import { Page } from 'playwright';
 import * as cheerio from 'cheerio';
 import { JobListingPageJobDto } from 'src/modules/job/dto/job-listing-page-job.dto';
+import { AbstractAutomatedAction } from '../abstract-automated-action';
+import { ActionResult } from '../action-result/action-result';
+import { ActionResultStatus } from '../enums/action-result-status';
 
 Injectable();
-export class ScrapeJobListingPageAction implements AutomatedAction {
-  async execute(parameters: any): Promise<JobListingPageJobDto[]> {
+export class ScrapeJobListingPageAction extends AbstractAutomatedAction {
+  protected async executeImpl(parameters: any): Promise<ActionResult> {
     let page: Page = parameters.page;
     const $ = cheerio.load(await page.content());
 
@@ -31,6 +34,9 @@ export class ScrapeJobListingPageAction implements AutomatedAction {
       jobs.push(job);
     });
 
-    return jobs;
+    return new ActionResult(
+      ActionResultStatus.ActionFinishedSuccessfully,
+      jobs,
+    );
   }
 }

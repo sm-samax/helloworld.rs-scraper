@@ -5,18 +5,22 @@ import { SetSearchFiltersAction } from '../set-search-filters-action/set-search-
 import { ScrapeJobListingPageAction } from '../scrape-job-listing-page-action/scrape-job-listing-page-action';
 import { JobListingPageJobDto } from 'src/modules/job/dto/job-listing-page-job.dto';
 import { NavigateToNextJobListingPageAction } from '../navigate-to-next-job-listing-page-action/navigate-to-next-job-listing-page-action';
-import { AutomatedActionResult } from '../enums/automated-action-result';
+import { ActionResultStatus } from '../enums/action-result-status';
+import { AbstractAutomatedAction } from '../abstract-automated-action';
+import { ActionResult } from '../action-result/action-result';
 
 Injectable();
-export class OpenHelloWorldRsAction implements AutomatedAction {
+export class OpenHelloWorldRsAction extends AbstractAutomatedAction {
   constructor(
     @Inject('BROWSER_CONTEXT') private readonly browser: BrowserContext,
     private readonly setSearchFiltersAction: SetSearchFiltersAction,
     private readonly scrapeJobListingPageAction: ScrapeJobListingPageAction,
     private readonly navigateToNextJobListingPageAction: NavigateToNextJobListingPageAction,
-  ) {}
+  ) {
+    super();
+  }
 
-  async execute(parameters: any = null): Promise<any> {
+  protected async executeImpl(parameters: any = null): Promise<any> {
     const page: Page = await this.browser.newPage();
 
     await page.goto('https://www.helloworld.rs/oglasi-za-posao', {
@@ -26,16 +30,13 @@ export class OpenHelloWorldRsAction implements AutomatedAction {
     // set job listing filters to narrow down the result
     await this.setSearchFiltersAction.execute({ page: page });
 
-    let navigatedToJobListingPage: AutomatedActionResult =
-      AutomatedActionResult.ActionFinishedSuccessfully;
+    let navigationResult: ActionResult | null = null;
 
-    while (
-      navigatedToJobListingPage ==
-      AutomatedActionResult.ActionFinishedSuccessfully
-    ) {
+    do {
       // extract the job listings for further operation
-      let jobListings: JobListingPageJobDto[] =
-        await this.scrapeJobListingPageAction.execute({ page: page });
+      let jobListings: JobListingPageJobDto[] = (
+        await this.scrapeJobListingPageAction.execute({ page: page })
+      ).data;
 
       // list out jobs with remote location
       for (let i = 0; i < jobListings.length; i++) {
@@ -44,10 +45,20 @@ export class OpenHelloWorldRsAction implements AutomatedAction {
         }
       }
 
-      navigatedToJobListingPage =
-        await this.navigateToNextJobListingPageAction.execute({ page: page });
-    }
+      navigationResult = await this.navigateToNextJobListingPageAction.execute({
+        page: page,
+      });
+    } while (
+      navigationResult &&
+      navigationResult.actionResultStatus ==
+        ActionResultStatus.ActionFinishedSuccessfully
+    );
 
     await this.browser.close();
+  }
+
+  protected async handleError(error: any): Promise<ActionResult> {
+    await this.browser.close();
+    return super.handleError(error);
   }
 }

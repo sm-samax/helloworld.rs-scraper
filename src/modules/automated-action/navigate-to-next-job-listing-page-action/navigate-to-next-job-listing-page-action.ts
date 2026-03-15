@@ -1,12 +1,13 @@
 import { Locator, Page } from 'playwright';
-import { AutomatedAction } from '../automated-action';
 import * as cheerio from 'cheerio';
 import { Injectable } from '@nestjs/common';
-import { AutomatedActionResult } from '../enums/automated-action-result';
+import { ActionResultStatus } from '../enums/action-result-status';
+import { AbstractAutomatedAction } from '../abstract-automated-action';
+import { ActionResult } from '../action-result/action-result';
 
 Injectable();
-export class NavigateToNextJobListingPageAction implements AutomatedAction {
-  async execute(parameters: any): Promise<AutomatedActionResult> {
+export class NavigateToNextJobListingPageAction extends AbstractAutomatedAction {
+  protected async executeImpl(parameters: any): Promise<ActionResult> {
     let page: Page = parameters.page;
     let pagination: Locator = page.locator('div.pagination');
     await pagination.scrollIntoViewIfNeeded();
@@ -26,10 +27,16 @@ export class NavigateToNextJobListingPageAction implements AutomatedAction {
 
     if ((await nextPageLocator.count()) > 0) {
       await nextPageLocator.click();
-      return AutomatedActionResult.ActionFinishedSuccessfully;
+      return new ActionResult(
+        ActionResultStatus.ActionFinishedSuccessfully,
+        nextPage,
+      );
     } else {
       // No more page left
-      return AutomatedActionResult.ActionFinishedWithoutEffect;
+      return new ActionResult(
+        ActionResultStatus.ActionFinishedWithoutEffect,
+        -1,
+      );
     }
   }
 }
