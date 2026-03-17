@@ -31,6 +31,7 @@ export class OpenHelloWorldRsAction extends AbstractAutomatedAction {
     await this.setSearchFiltersAction.execute({ page: page });
 
     let navigationResult: ActionResult | null = null;
+    let currentPage: number = 1;
 
     do {
       // extract the job listings for further operation
@@ -48,6 +49,8 @@ export class OpenHelloWorldRsAction extends AbstractAutomatedAction {
       navigationResult = await this.navigateToNextJobListingPageAction.execute({
         page: page,
       });
+
+      currentPage = navigationResult.data;
     } while (
       navigationResult &&
       navigationResult.actionResultStatus ==

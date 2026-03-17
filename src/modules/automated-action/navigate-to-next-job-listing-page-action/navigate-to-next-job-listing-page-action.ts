@@ -9,7 +9,13 @@ Injectable();
 export class NavigateToNextJobListingPageAction extends AbstractAutomatedAction {
   protected async executeImpl(parameters: any): Promise<ActionResult> {
     let page: Page = parameters.page;
-    let pagination: Locator = page.locator('div.pagination');
+
+    // this is neccessary to make sure the page was fully loaded
+    await page.waitForTimeout(
+      Number(process.env.LOADING_BUFFER_TIMEOUT) || 2000,
+    );
+
+    let pagination: Locator = page.locator('div.pagination').first();
     await pagination.scrollIntoViewIfNeeded();
 
     let html: string = await pagination.innerHTML();
