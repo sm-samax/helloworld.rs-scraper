@@ -6,6 +6,9 @@ export class Company {
   @PrimaryColumn({ generated: 'increment' })
   companyId: number;
 
+  @Column('text', { name: 'name', nullable: false })
+  name: string;
+
   @Column('text', { name: 'company_link', nullable: true })
   companyLink: string | null;
 

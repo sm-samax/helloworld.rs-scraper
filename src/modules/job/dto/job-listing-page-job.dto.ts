@@ -1,9 +1,10 @@
 export class JobListingPageJobDto {
-  externalId: string | undefined;
-  title: string | undefined;
-  companyName: string | undefined;
-  location: string | undefined;
+  externalId: string;
+  title: string;
+  companyName: string;
+  location: string;
   tags: string[];
-  jobLink: string | undefined;
-  deadlineDate: string | undefined;
+  jobLink: string;
+  deadlineDate: string | null;
+  seniority: string;
 }

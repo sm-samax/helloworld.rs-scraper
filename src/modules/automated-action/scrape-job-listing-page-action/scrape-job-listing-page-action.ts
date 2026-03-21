@@ -19,16 +19,17 @@ export class ScrapeJobListingPageAction extends AbstractAutomatedAction {
       const card = $(el).closest('div.relative');
 
       const job: JobListingPageJobDto = {
-        externalId: $(el).attr('data-job-id'),
+        externalId: $(el).attr('data-job-id') || '0',
         title: $(el).text().trim(),
         companyName: card.find('h4 a').text().trim(),
-        jobLink: $(el).attr('href'),
+        jobLink: $(el).attr('href') || '',
         location: card.find('.la-map-marker').parent().find('p').text().trim(),
         deadlineDate: card.find('.la-clock').parent().find('p').text().trim(),
         tags: card
           .find('.jobtag')
           .map((i, t) => $(t).text().trim())
           .get(),
+        seniority: card.find('button.__quick_senioritet').text().trim(),
       };
 
       jobs.push(job);

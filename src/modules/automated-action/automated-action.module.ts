@@ -6,6 +6,7 @@ import { SetSearchFiltersAction } from './set-search-filters-action/set-search-f
 import { ScrapeJobListingPageAction } from './scrape-job-listing-page-action/scrape-job-listing-page-action';
 import { JobModule } from '../job/job.module';
 import { NavigateToNextJobListingPageAction } from './navigate-to-next-job-listing-page-action/navigate-to-next-job-listing-page-action';
+import { ScrapeJobPageAction } from './scrape-job-page-action/scrape-job-page-action';
 
 @Module({
   imports: [BrowserModule, JobModule],
@@ -15,6 +16,7 @@ import { NavigateToNextJobListingPageAction } from './navigate-to-next-job-listi
     SetSearchFiltersAction,
     ScrapeJobListingPageAction,
     NavigateToNextJobListingPageAction,
+    ScrapeJobPageAction,
   ],
   exports: [
     OpenHelloWorldRsAction,
@@ -22,6 +24,7 @@ import { NavigateToNextJobListingPageAction } from './navigate-to-next-job-listi
     SetSearchFiltersAction,
     ScrapeJobListingPageAction,
     NavigateToNextJobListingPageAction,
+    ScrapeJobPageAction,
   ],
 })
 export class AutomatedActionModule {}
