@@ -3,7 +3,7 @@ export class JobPageJobDto {
   title: string;
   applyLink: string;
   location: string;
-  tags: string;
+  tags: string[];
   seniority: string;
   deadlineDate: string;
   createdDate?: string;

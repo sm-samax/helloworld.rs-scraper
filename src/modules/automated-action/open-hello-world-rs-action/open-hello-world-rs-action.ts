@@ -8,6 +8,7 @@ import { NavigateToNextJobListingPageAction } from '../navigate-to-next-job-list
 import { ActionResultStatus } from '../enums/action-result-status';
 import { AbstractAutomatedAction } from '../abstract-automated-action';
 import { ActionResult } from '../action-result/action-result';
+import { ScrapeJobPageAction } from '../scrape-job-page-action/scrape-job-page-action';
 
 Injectable();
 export class OpenHelloWorldRsAction extends AbstractAutomatedAction {
@@ -16,12 +17,14 @@ export class OpenHelloWorldRsAction extends AbstractAutomatedAction {
     private readonly setSearchFiltersAction: SetSearchFiltersAction,
     private readonly scrapeJobListingPageAction: ScrapeJobListingPageAction,
     private readonly navigateToNextJobListingPageAction: NavigateToNextJobListingPageAction,
+    private readonly scrapeJobPageAction: ScrapeJobPageAction,
   ) {
     super();
   }
 
   protected async executeImpl(parameters: any = null): Promise<any> {
     const page: Page = await this.browser.newPage();
+    const secondaryPage: Page = await this.browser.newPage();
 
     await page.goto('https://www.helloworld.rs/oglasi-za-posao', {
       waitUntil: 'domcontentloaded',
@@ -42,7 +45,11 @@ export class OpenHelloWorldRsAction extends AbstractAutomatedAction {
       // list out jobs with remote location
       for (let i = 0; i < jobListings.length; i++) {
         if (jobListings[i].location?.includes('Rad od kuće')) {
-          console.log(jobListings[i]);
+          // extract the full job description as well
+          await this.scrapeJobPageAction.execute({
+            page: secondaryPage,
+            job: jobListings[i],
+          });
         }
       }
 

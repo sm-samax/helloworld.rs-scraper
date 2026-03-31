@@ -1,5 +1,4 @@
 import { Injectable } from '@nestjs/common';
-import { AutomatedAction } from '../automated-action';
 import { Page } from 'playwright';
 import * as cheerio from 'cheerio';
 import { JobListingPageJobDto } from 'src/modules/job/dto/job-listing-page-job.dto';
@@ -22,7 +21,7 @@ export class ScrapeJobListingPageAction extends AbstractAutomatedAction {
         externalId: $(el).attr('data-job-id') || '0',
         title: $(el).text().trim(),
         companyName: card.find('h4 a').text().trim(),
-        jobLink: $(el).attr('href') || '',
+        jobLink: this.prepareJobLink($(el).attr('href')),
         location: card.find('.la-map-marker').parent().find('p').text().trim(),
         deadlineDate: card.find('.la-clock').parent().find('p').text().trim(),
         tags: card
@@ -39,5 +38,11 @@ export class ScrapeJobListingPageAction extends AbstractAutomatedAction {
       ActionResultStatus.ActionFinishedSuccessfully,
       jobs,
     );
+  }
+
+  private prepareJobLink(link: string | undefined): string {
+    if (!link) return '';
+
+    return 'https://helloworld.rs' + link.substring(0, link.indexOf('?'));
   }
 }

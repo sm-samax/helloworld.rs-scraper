@@ -23,7 +23,7 @@ export class ScrapeJobPageAction extends AbstractAutomatedAction {
       externalId: Number(jobListingPageJob.externalId) || 0,
       title: jobListingPageJob.title,
       location: jobListingPageJob.location,
-      tags: jobListingPageJob.location,
+      tags: jobListingPageJob.tags,
       seniority: jobListingPageJob.seniority,
       deadlineDate: jobListingPageJob.deadlineDate || '',
       applyLink: $('a.__ec-job-apply-button').attr('href') || '',
