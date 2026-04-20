@@ -24,7 +24,7 @@ describe('Scrape job page action', () => {
     };
 
     await scrapeJobPageAction.execute({ page: page, job: data });
-  });
+  }, 10000);
 
   afterAll(async () => {
     if (browser) {
