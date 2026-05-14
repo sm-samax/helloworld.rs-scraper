@@ -1,6 +1,8 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { ConfigModule } from '@nestjs/config';
 import { AiService } from './ai.service';
+import { readFileSync } from 'fs';
+import { join } from 'path';
 
 describe('AiService', () => {
   let service: AiService;
@@ -18,8 +20,21 @@ describe('AiService', () => {
     expect(service).toBeDefined();
   });
 
-  it('should answer correctly', async () => {
-    let resp = await service.answer('What kind of animal is Aslan from Narnia?');
-    expect(resp.text).toBe('Lion');
+  it('should summarize job description', async () => {
+    let description = readFileSync(
+      join(process.cwd(), 'test/resources/job-description.html'),
+      'utf8',
+    );
+    let resp = await service.summarizeJobDescription(description);
+    console.log(resp.text);
+  }, 30000);
+
+  it('should summarize company description', async () => {
+    let description = readFileSync(
+      join(process.cwd(), 'test/resources/company-description.html'),
+      'utf8',
+    );
+    let resp = await service.summarizeCompanyDescription(description);
+    console.log(resp.text);
   }, 30000);
 });

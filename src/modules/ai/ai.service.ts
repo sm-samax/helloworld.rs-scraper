@@ -14,13 +14,23 @@ export class AiService {
         });
     }
 
-    public async answer(prompt: string) : Promise<GenerateContentResponse> {
+    private async answer(prompt: string, instruction: string) : Promise<GenerateContentResponse> {
         return await this.ai.models.generateContent({
             model: process.env.AI_MODEL || 'gemini-2.5-flash',
             contents: prompt,
             config: {
-                systemInstruction: process.env.AI_SYSTEM_INSTRUCTION || 'No decoration, plain response, no reasoning'
+                systemInstruction: instruction
             }
         });
+    }
+
+    public async summarizeJobDescription(prompt: string) : Promise<GenerateContentResponse> {
+        return this.answer(prompt, process.env.AI_JOB_DESCRIPTION_SUMMARY_INSTRUCTION ||
+             'Summarize in 5 sentences what the text is about. The requirements and the job description is the most important.');
+    }
+
+    public async summarizeCompanyDescription(prompt: string) : Promise<GenerateContentResponse> {
+        return this.answer(prompt, process.env.AI_COMPANY_DESCRIPTION_SUMMARY_INSTRUCTION ||
+             'Summarize in 5 sentences what the text is about. Company size, business type and employee policies are more important');
     }
 }
